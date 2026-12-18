@@ -1,0 +1,27 @@
+
+# Python environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+
+# Temporary files
+.ipynb_checkpoints/
+*.log
+
+# Raw ECG dataset
+datasets/ecg/
+
+# OS files
+.DS_Store
+Thumbs.db
+venv_flower/
