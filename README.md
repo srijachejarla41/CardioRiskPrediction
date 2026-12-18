@@ -1,73 +1,143 @@
-
-# Explainable and Privacy-Preserving Cardiovascular Risk Prediction
+# EXPLAINABLE AND PRIVACY PRESERVING CARDIOVASCULAR RISK PREDICTION FROM MULTI MODEL HEALTH DATA
 
 ## 1. Project Overview
 
-This project demonstrates cardiovascular disease classification
-using machine learning, explainable AI, and simulated federated learning.
+This project presents an explainable and privacy-preserving cardiovascular risk prediction system using machine learning, Explainable Artificial Intelligence (XAI), and simulated Federated Learning.
 
-The system uses the UCI Cleveland Heart Disease dataset.
+The system explores two health-data modalities:
 
-## 2. Technologies Used
+- Clinical health data using the UCI Cleveland Heart Disease dataset.
+- ECG data using the PTB-XL dataset.
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Random Forest
-- Logistic Regression
-- SHAP
-- Flower
-- Streamlit
-- Matplotlib
+Separate machine-learning pipelines are developed for clinical and ECG data. The project uses Logistic Regression and Random Forest for clinical classification and Random Forest for ECG classification. SHAP is used to explain model predictions, while Flower and Federated Averaging (FedAvg) simulate collaborative model training across multiple clients.
 
-## 3. Project Modules
+The application provides an interactive interface through Streamlit.
+
+## 2. Objectives
+
+- Develop machine-learning models for cardiovascular risk classification.
+- Process clinical and ECG health data.
+- Apply explainable AI techniques to improve model interpretability.
+- Explore privacy-preserving training through Federated Learning.
+- Provide an interactive prediction interface.
+- Evaluate model performance using standard classification metrics.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine learning |
+| Logistic Regression | Clinical classification |
+| Random Forest | Clinical and ECG classification |
+| SHAP | Model explainability |
+| Flower | Federated Learning simulation |
+| FedAvg | Federated model aggregation |
+| Streamlit | Interactive frontend |
+| Matplotlib | Data visualization |
+
+## 4. Datasets
+
+### 4.1 Clinical Dataset
+
+Dataset: UCI Cleveland Heart Disease Dataset.
+
+- 303 records
+- 13 input features
+- Original target representing disease severity
+- Converted into a binary classification target
+
+Target interpretation:
+- 0: No disease indicated
+- 1: Disease indicated
+
+### 4.2 ECG Dataset
+
+Dataset: PTB-XL ECG Dataset.
+
+The ECG pipeline uses ECG records to extract numerical features for machine-learning classification.
+
+The raw PTB-XL dataset is not included in this GitHub repository. Processed ECG features are available under `datasets/processed/`.
+
+## 5. Project Modules
 
 ### Data Collection
-Downloads the UCI Cleveland Heart Disease dataset.
+Downloads the clinical dataset using the dataset download script.
 
 ### Data Preprocessing
 - Handles missing values.
-- Applies numerical scaling.
 - Encodes categorical variables.
-- Splits the dataset into training and testing sets.
+- Applies numerical scaling.
+- Splits data into training and testing sets.
+- Extracts numerical features from ECG records.
 
-### Machine Learning
-Two classification algorithms are implemented:
+### Clinical Machine Learning
+Two algorithms are implemented:
 
 1. Logistic Regression
 2. Random Forest
 
-### Explainable AI
-SHAP explains the contribution of input features
-to the model predictions.
+### ECG Classification
+A Random Forest classifier is trained using processed ECG features.
+
+### Explainable Artificial Intelligence
+SHAP (SHapley Additive exPlanations) is used to understand feature contributions to model predictions.
 
 ### Federated Learning
-Flower simulates three clients.
+Flower is used to simulate three clients.
 
-Each client trains a Logistic Regression model locally.
-The server aggregates the model parameters using
-Federated Averaging (FedAvg).
+- Each client trains a Logistic Regression model locally.
+- The server aggregates model parameters.
+- Federated Averaging (FedAvg) is used for aggregation.
+
+This is a simulated federated-learning environment running on a single machine.
 
 ### Frontend
-Streamlit provides an interactive interface for
-entering health parameters and viewing predictions
-and explanations.
+Streamlit provides an interactive interface for entering health parameters and viewing available predictions and explanations.
 
-## 4. Dataset
+## 6. Model Evaluation Results
 
-Dataset: UCI Heart Disease - Cleveland
+### 6.1 Clinical Model Performance
 
-Original dataset characteristics:
-- 303 records
-- 13 input features
-- Original disease severity target
+The following results are obtained from the project's evaluation files.
 
-The original target is converted into a binary classification target:
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 88.52% | 90.16% |
+| Precision | 83.87% | 84.38% |
+| Recall | 92.86% | 96.43% |
+| F1-score | 88.14% | 90.00% |
+| ROC-AUC | 96.65% | 94.59% |
 
-- 0: No disease indicated
-- 1: Disease indicated
+### 6.2 ECG Model Performance
 
-## 5. Project Structure
+ECG Random Forest evaluation:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 75.58% |
+| Precision | 77.71% |
+| Recall | 73.02% |
+| F1-score | 75.29% |
+| ROC-AUC | 83.20% |
+
+Note: Clinical and ECG results come from separate evaluation pipelines and should not be interpreted as a direct comparison.
+
+## 7. Federated Learning Workflow
+
+The federated-learning module simulates three clients using separate partitions of the processed clinical training dataset.
+
+1. The training data is divided among clients.
+2. Each client performs local Logistic Regression training.
+3. Model parameters are shared with the aggregation server.
+4. The server applies FedAvg.
+5. The aggregated model is produced.
+
+The simulation demonstrates collaborative learning without directly centralizing client training records during the simulated training process.
+
+## 8. Project Structure
 
 ```text
 CardioRiskPrediction/
@@ -76,6 +146,10 @@ CardioRiskPrediction/
 │   ├── clinical/
 │   ├── processed/
 │   └── download_dataset.py
+│
+├── ecg/
+│   ├── preprocess_ecg.py
+│   └── train_ecg.py
 │
 ├── preprocessing/
 │   └── preprocess.py
@@ -90,11 +164,11 @@ CardioRiskPrediction/
 │   └── results/
 │
 ├── privacy/
-│   ├── __init__.py
 │   └── federated_learning.py
 │
 ├── evaluation/
 │   ├── evaluate.py
+│   ├── model_metrics.json
 │   └── results/
 │
 ├── frontend/
@@ -105,52 +179,67 @@ CardioRiskPrediction/
 └── README.md
 ```
 
-## 6. Machine Learning Workflow
+## 9. Installation and Execution
 
-1. Download the dataset.
-2. Preprocess the data.
-3. Train classification models.
-4. Evaluate model performance.
-5. Generate SHAP explanations.
-6. Run the federated-learning simulation.
-7. Launch the Streamlit frontend.
+### Step 1: Clone the repository
 
-## 7. Federated Learning Workflow
+```bash
+git clone https://github.com/srijachejarla41/CardioRiskPrediction.git
+cd CardioRiskPrediction
+```
 
-Three simulated clients receive separate partitions
-of the processed training dataset.
+### Step 2: Create a virtual environment
 
-Each client performs local Logistic Regression training.
+```bash
+python -m venv venv
+```
 
-The server aggregates their model parameters using FedAvg.
+Activate it on Linux or WSL:
 
-This is a single-machine simulation, not an implementation
-across independent hospitals.
+```bash
+source venv/bin/activate
+```
 
-## 8. Privacy Limitations
+### Step 3: Install dependencies
 
-Federated learning reduces the need to centralize
-raw training records in the simulated workflow.
+```bash
+pip install -r requirements.txt
+```
 
-However, model updates can still expose information.
+### Step 4: Launch the Streamlit application
 
-This prototype does not implement:
-- Differential privacy
-- Secure aggregation
+```bash
+streamlit run frontend/app.py
+```
+
+Note: The application also requires its expected model and processed-data files. The raw PTB-XL dataset is not included in this repository. Follow the project's preprocessing and training scripts when rebuilding model artifacts.
+
+## 10. Privacy Considerations and Limitations
+
+Federated Learning reduces the need to centralize raw training records in the simulated workflow. However, model updates may still reveal information.
+
+This academic prototype does not implement:
+
+- Differential Privacy
+- Secure Aggregation
 - Formal privacy guarantees
 - Independent hospital infrastructure
 
-## 9. Important Limitations
+Additional limitations:
 
-- The dataset contains tabular clinical data only.
-- ECG data is not integrated.
-- Multimodal data integration is future work.
-- Only a small held-out test set is used.
-- The model has not undergone clinical validation.
+- Clinical and ECG predictions are developed using separate pipelines.
+- The project has not undergone clinical validation.
+- Evaluation results are based on the available dataset splits.
+- The system is intended for educational and research purposes.
 
-## 10. Intended Use
+## 11. Intended Use
 
-This project is an academic and educational prototype.
+This project is an academic and educational prototype developed to demonstrate machine learning, explainable AI, ECG feature processing, and simulated federated learning.
 
-It is not intended for medical diagnosis or
-clinical decision-making.
+It is not intended for medical diagnosis, treatment recommendations, or clinical decision-making.
+
+## 12. Author
+
+GitHub: https://github.com/srijachejarla41
+
+Repository: https://github.com/srijachejarla41/CardioRiskPrediction
