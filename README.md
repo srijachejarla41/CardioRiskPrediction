@@ -243,3 +243,19 @@ It is not intended for medical diagnosis, treatment recommendations, or clinical
 GitHub: https://github.com/srijachejarla41
 
 Repository: https://github.com/srijachejarla41/CardioRiskPrediction
+
+---
+
+## Application Screenshots
+
+### Screenshot 1
+![Application Screenshot 1](screenshots/Screenshot%202026-12-18%20205328.png)
+
+### Screenshot 2
+![Application Screenshot 2](screenshots/Screenshot%202026-12-18%20205543.png)
+
+### Screenshot 3
+![Application Screenshot 3](screenshots/Screenshot%202026-12-18%20205555.png)
+
+### Screenshot 4
+![Application Screenshot 4](screenshots/Screenshot%202026-12-18%20205611.png)
